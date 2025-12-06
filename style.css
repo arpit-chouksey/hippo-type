@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+:root{
+    --bgColor:#333;
+    --textPrimary:#fff;
+    --textSecondary:#666;
+    --primaryColor:#fd4;
+}
+body{
+    font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400px;
+  font-style: normal;
+  color: var(--textPrimary);
+  background-color: var(--bgColor);
+}
+h1{
+font-family: sans-serif;
+color: var(--primaryColor);
+}
+h1 svg{
+    width: 40px;
+    fill: var(--primaryColor);
+}
+main{
+    width: 700px;
+    margin: 50px auto;
+
+}
+#header{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+#startbutton{
+    padding: 10px;
+    background-color: #fd4;
+border-radius: 8px;
+   
+}
+#buttons{
+    color: #666;
+    
+    width: 120px;
+}
+#info{
+    color:var(--primaryColor);
+    font-weight: bold;
+}
+div.word{
+    display: inline-block;
+    padding: 2px;
+    color: var(--textSecondary);
+
+}
+  
+div#game{
+line-height: 35px;
+height: 105px;
+overflow:hidden;
+position: relative;
+}
+#focus-error{
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    padding-top: 35px;
+}
+#words{
+    filter: blur(5px);
+}
+#game:focus #words{
+    filter: blur(0px);
+}
+#game:focus #focus-error{
+    display: none;
+}
+.letter.correct{
+    color: #fff;
+}
+.letter.incorrect{
+    color: #f55;
+}
+@keyframes blink{
+0%{
+    opacity: 1;
+}
+50%{
+    opacity: 0;
+}
+100%{
+    opacity:1;
+}
+}
+#cursor{
+    width: 2px;
+    height: 1.6rem;
+    background-color: var(--primaryColor);
+    position: fixed;
+    top: 160px;
+    animation: blink .3s infinite;
+    display: none;
+}
+#game:focus #cursor{
+    display: block;
+}
